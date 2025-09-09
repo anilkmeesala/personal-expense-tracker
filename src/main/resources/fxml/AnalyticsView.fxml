@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.lang.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.expensetracker.view.AnalyticsController" spacing="20" prefWidth="800" prefHeight="600">
+   <children>
+      <!-- Header -->
+      <HBox spacing="10" alignment="CENTER_LEFT">
+         <Label text="Expense Analytics" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+         <Button text="Refresh" onAction="#refreshAnalytics" />
+         <Separator orientation="VERTICAL" />
+         <Label text="Date Range:" />
+         <DatePicker fx:id="startDatePicker" promptText="Start Date" />
+         <Label text="to" />
+         <DatePicker fx:id="endDatePicker" promptText="End Date" />
+         <Button text="Apply" onAction="#applyDateFilter" />
+      </HBox>
+
+      <!-- Charts Container -->
+      <VBox spacing="20" VBox.vgrow="ALWAYS">
+         <!-- Category Distribution Pie Chart -->
+         <VBox spacing="10">
+            <Label text="Category Distribution" style="-fx-font-size: 14px; -fx-font-weight: bold;" />
+            <PieChart fx:id="categoryPieChart" title="Expenses by Category" VBox.vgrow="ALWAYS" />
+         </VBox>
+
+         <!-- Monthly Trend Line Chart -->
+         <VBox spacing="10">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+               <Label text="Monthly Trend" style="-fx-font-size: 14px; -fx-font-weight: bold;" />
+               <ComboBox fx:id="yearComboBox" promptText="Select Year" prefWidth="100" />
+            </HBox>
+            <LineChart fx:id="monthlyLineChart" title="Monthly Expenses" VBox.vgrow="ALWAYS">
+               <xAxis>
+                  <CategoryAxis label="Month" />
+               </xAxis>
+               <yAxis>
+                  <NumberAxis label="Amount ($)" />
+               </yAxis>
+            </LineChart>
+         </VBox>
+
+         <!-- Yearly Summary Bar Chart -->
+         <VBox spacing="10">
+            <Label text="Yearly Summary" style="-fx-font-size: 14px; -fx-font-weight: bold;" />
+            <BarChart fx:id="yearlyBarChart" title="Yearly Expenses" VBox.vgrow="ALWAYS">
+               <xAxis>
+                  <CategoryAxis label="Year" />
+               </xAxis>
+               <yAxis>
+                  <NumberAxis label="Amount ($)" />
+               </yAxis>
+            </BarChart>
+         </VBox>
+      </VBox>
+
+      <!-- Status Bar -->
+      <HBox spacing="10" alignment="CENTER_LEFT">
+         <Label fx:id="statusLabel" text="Analytics loaded successfully" />
+      </HBox>
+   </children>
+</VBox>

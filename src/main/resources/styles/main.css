@@ -1,0 +1,200 @@
+/* Main application styles */
+
+.root {
+  -fx-font-family: "Segoe UI", Arial, sans-serif;
+  -fx-font-size: 14px;
+  -fx-base: #f4f4f4;
+}
+
+.label {
+  -fx-text-fill: #333333;
+}
+
+.button {
+  -fx-background-color: #0078d4;
+  -fx-text-fill: white;
+  -fx-padding: 8 16 8 16;
+  -fx-background-radius: 4;
+  -fx-cursor: hand;
+}
+
+.button:hover {
+  -fx-background-color: #106ebe;
+}
+
+.button:pressed {
+  -fx-background-color: #005a9e;
+}
+
+.danger-button {
+  -fx-background-color: #d13438;
+}
+
+.danger-button:hover {
+  -fx-background-color: #c42b2f;
+}
+
+/* Summary Cards */
+.summary-card {
+  -fx-background-color: #ffffff;
+  -fx-border-color: #e1e1e1;
+  -fx-border-width: 1;
+  -fx-border-radius: 8;
+  -fx-background-radius: 8;
+  -fx-padding: 15;
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 4, 0, 0, 2);
+}
+
+.summary-title {
+  -fx-font-size: 12px;
+  -fx-text-fill: #666666;
+  -fx-font-weight: normal;
+}
+
+.summary-value {
+  -fx-font-size: 18px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #0078d4;
+}
+
+/* Section Titles */
+.section-title {
+  -fx-font-size: 16px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #333333;
+}
+
+/* Details Panel */
+.details-panel {
+  -fx-background-color: #ffffff;
+  -fx-border-color: #e1e1e1;
+  -fx-border-width: 1;
+  -fx-border-radius: 8;
+  -fx-background-radius: 8;
+  -fx-padding: 15;
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 4, 0, 0, 2);
+}
+
+/* Quick Actions */
+.quick-actions {
+  -fx-background-color: #f8f8f8;
+  -fx-border-color: #e1e1e1;
+  -fx-border-width: 1;
+  -fx-border-radius: 8;
+  -fx-background-radius: 8;
+  -fx-padding: 15;
+}
+
+/* Status Bar */
+.status-bar {
+  -fx-background-color: #f0f0f0;
+  -fx-border-color: #cccccc;
+  -fx-border-width: 1 0 0 0;
+}
+
+/* List View Styling */
+.list-view {
+  -fx-background-color: transparent;
+}
+
+.list-cell {
+  -fx-background-color: #ffffff;
+  -fx-border-color: #e1e1e1;
+  -fx-border-width: 0 0 1 0;
+  -fx-padding: 10;
+}
+
+.list-cell:hover {
+  -fx-background-color: #f5f5f5;
+}
+
+.list-cell:selected {
+  -fx-background-color: #e3f2fd;
+}
+
+/* Text Field Styling */
+.text-field {
+  -fx-background-radius: 4;
+  -fx-border-radius: 4;
+  -fx-border-color: #cccccc;
+  -fx-padding: 6 10 6 10;
+}
+
+.text-field:focused {
+  -fx-border-color: #0078d4;
+  -fx-border-width: 2;
+}
+
+/* Menu Bar Styling */
+.menu-bar {
+  -fx-background-color: #ffffff;
+  -fx-border-color: #e1e1e1;
+  -fx-border-width: 0 0 1 0;
+}
+
+/* ToolBar Styling */
+.tool-bar {
+  -fx-background-color: #f8f8f8;
+  -fx-border-color: #e1e1e1;
+  -fx-border-width: 0 0 1 0;
+}
+
+/* Dark Theme */
+.root.dark-theme {
+  -fx-base: #2b2b2b;
+  -fx-background: #2b2b2b;
+}
+
+.dark-theme .label {
+  -fx-text-fill: #ffffff;
+}
+
+.dark-theme .summary-card {
+  -fx-background-color: #3c3c3c;
+  -fx-border-color: #555555;
+}
+
+.dark-theme .details-panel {
+  -fx-background-color: #3c3c3c;
+  -fx-border-color: #555555;
+}
+
+.dark-theme .quick-actions {
+  -fx-background-color: #333333;
+  -fx-border-color: #555555;
+}
+
+.dark-theme .status-bar {
+  -fx-background-color: #333333;
+  -fx-border-color: #555555;
+}
+
+.dark-theme .list-cell {
+  -fx-background-color: #3c3c3c;
+  -fx-border-color: #555555;
+}
+
+.dark-theme .list-cell:hover {
+  -fx-background-color: #454545;
+}
+
+.dark-theme .list-cell:selected {
+  -fx-background-color: #1976d2;
+}
+
+/* Vivid Theme */
+.root.vivid-theme {
+  -fx-base: #e8f5e8;
+}
+
+.vivid-theme .summary-value {
+  -fx-text-fill: #2e7d32;
+}
+
+.vivid-theme .button {
+  -fx-background-color: #4caf50;
+}
+
+.vivid-theme .button:hover {
+  -fx-background-color: #45a049;
+}

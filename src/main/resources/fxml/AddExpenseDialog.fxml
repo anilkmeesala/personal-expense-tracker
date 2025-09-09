@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<DialogPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.expensetracker.view.AddExpenseDialogController">
+   <headerText>Add New Expense</headerText>
+
+   <content>
+      <VBox spacing="15">
+         <padding>
+            <Insets bottom="20" left="20" right="20" top="20" />
+         </padding>
+
+         <!-- Title Field -->
+         <VBox spacing="5">
+            <Label text="Title *" styleClass="required-field" />
+            <TextField fx:id="titleField" promptText="Enter expense title" prefWidth="300" />
+            <Label fx:id="titleErrorLabel" text="" styleClass="error-label" />
+         </VBox>
+
+         <!-- Amount Field -->
+         <VBox spacing="5">
+            <Label text="Amount *" styleClass="required-field" />
+            <TextField fx:id="amountField" promptText="0.00" prefWidth="300" />
+            <Label fx:id="amountErrorLabel" text="" styleClass="error-label" />
+         </VBox>
+
+         <!-- Category Selection -->
+         <VBox spacing="5">
+            <Label text="Category *" styleClass="required-field" />
+            <ComboBox fx:id="categoryComboBox" prefWidth="300" promptText="Select category" />
+            <HBox spacing="10" alignment="CENTER_LEFT">
+               <CheckBox fx:id="customCategoryCheckBox" text="Custom category" />
+               <TextField fx:id="customCategoryField" promptText="Enter custom category" prefWidth="200" disable="true" />
+            </HBox>
+            <Label fx:id="categoryErrorLabel" text="" styleClass="error-label" />
+         </VBox>
+
+         <!-- Date Picker -->
+         <VBox spacing="5">
+            <Label text="Date" />
+            <DatePicker fx:id="datePicker" prefWidth="300" />
+            <Label fx:id="dateErrorLabel" text="" styleClass="error-label" />
+         </VBox>
+
+         <!-- Description -->
+         <VBox spacing="5">
+            <Label text="Description" />
+            <TextArea fx:id="descriptionArea" promptText="Enter description (optional)" prefWidth="300" prefRowCount="3" wrapText="true" />
+         </VBox>
+
+         <!-- Location -->
+         <VBox spacing="5">
+            <Label text="Location" />
+            <TextField fx:id="locationField" promptText="Enter location (optional)" prefWidth="300" />
+         </VBox>
+
+         <!-- Paid Status -->
+         <VBox spacing="5">
+            <CheckBox fx:id="paidCheckBox" text="Mark as paid" selected="true" />
+         </VBox>
+      </VBox>
+   </content>
+</DialogPane>

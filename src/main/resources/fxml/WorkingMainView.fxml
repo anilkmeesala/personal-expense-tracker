@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.*?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.expensetracker.view.MainViewController" spacing="10" prefWidth="900" prefHeight="700">
+   <children>
+
+      <!-- Header -->
+      <HBox spacing="10" alignment="CENTER_LEFT">
+         <Label text="Personal Expense Tracker" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+         <Button text="Add Expense" onAction="#showAddExpenseDialog" />
+         <Button text="Refresh" onAction="#refreshData" />
+         <Button text="Analytics" onAction="#showAnalytics" />
+         <Button text="Export" onAction="#showExportDialog" />
+         <Label fx:id="currentUserLabel" text="Demo User" />
+      </HBox>
+
+      <!-- Summary Cards -->
+      <HBox spacing="15" alignment="CENTER_LEFT">
+         <VBox spacing="5" style="-fx-background-color: #f8f8f8; -fx-padding: 10; -fx-background-radius: 5;">
+            <Label text="Today's Total" style="-fx-font-size: 12px;" />
+            <Label fx:id="todayTotalLabel" text="0.00" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+         </VBox>
+         <VBox spacing="5" style="-fx-background-color: #f8f8f8; -fx-padding: 10; -fx-background-radius: 5;">
+            <Label text="This Week" style="-fx-font-size: 12px;" />
+            <Label fx:id="weekTotalLabel" text="0.00" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+         </VBox>
+         <VBox spacing="5" style="-fx-background-color: #f8f8f8; -fx-padding: 10; -fx-background-radius: 5;">
+            <Label text="This Month" style="-fx-font-size: 12px;" />
+            <Label fx:id="monthTotalLabel" text="0.00" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+         </VBox>
+         <VBox spacing="5" style="-fx-background-color: #f8f8f8; -fx-padding: 10; -fx-background-radius: 5;">
+            <Label text="This Year" style="-fx-font-size: 12px;" />
+            <Label fx:id="yearTotalLabel" text="0.00" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+         </VBox>
+      </HBox>
+
+      <!-- Search and Filter Bar -->
+      <HBox spacing="10" alignment="CENTER_LEFT">
+         <Label text="Search:" />
+         <TextField fx:id="searchField" promptText="Search expenses..." prefWidth="200" onKeyReleased="#onSearchKeyReleased" />
+         <Button text="Search" onAction="#performSearch" />
+         <Button text="Clear Filters" onAction="#clearFilters" />
+         <Separator orientation="VERTICAL" />
+         <Label text="Date Range:" />
+         <DatePicker fx:id="startDatePicker" promptText="Start Date" prefWidth="120" />
+         <Label text="to" />
+         <DatePicker fx:id="endDatePicker" promptText="End Date" prefWidth="120" />
+         <Button text="Apply Date Filter" onAction="#applyDateFilter" />
+         <Separator orientation="VERTICAL" />
+         <Label text="Category:" />
+         <ComboBox fx:id="categoryFilterComboBox" promptText="All Categories" prefWidth="150" onAction="#applyCategoryFilter" />
+      </HBox>
+
+      <!-- Main Content Area -->
+      <SplitPane dividerPositions="0.7" VBox.vgrow="ALWAYS">
+         <items>
+            <!-- Expenses List Panel -->
+            <VBox spacing="10">
+               <HBox spacing="10" alignment="CENTER_LEFT">
+                  <Label text="Expenses" style="-fx-font-size: 14px; -fx-font-weight: bold;" />
+                  <Label fx:id="totalExpensesLabel" text="(0 total)" />
+               </HBox>
+
+               <ListView fx:id="expensesListView" VBox.vgrow="ALWAYS" onMouseClicked="#onExpenseSelected" />
+
+               <!-- Action Buttons -->
+               <HBox spacing="10" alignment="CENTER_LEFT">
+                  <Button text="Edit Selected" onAction="#editSelectedExpense" disable="true" fx:id="editButton" />
+                  <Button text="Delete Selected" onAction="#deleteSelectedExpense" disable="true" fx:id="deleteButton" />
+                  <Button text="Mark as Paid" onAction="#toggleExpensePaid" disable="true" fx:id="paidButton" />
+               </HBox>
+            </VBox>
+
+            <!-- Expense Details Panel -->
+            <VBox spacing="10">
+               <Label text="Expense Details" style="-fx-font-size: 14px; -fx-font-weight: bold;" />
+
+               <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+                  <VBox spacing="10">
+                     <VBox spacing="5">
+                        <Label text="Title:" />
+                        <Label fx:id="detailTitleLabel" text="-" />
+                     </VBox>
+
+                     <VBox spacing="5">
+                        <Label text="Amount:" />
+                        <Label fx:id="detailAmountLabel" text="-" />
+                     </VBox>
+
+                     <VBox spacing="5">
+                        <Label text="Category:" />
+                        <Label fx:id="detailCategoryLabel" text="-" />
+                     </VBox>
+
+                     <VBox spacing="5">
+                        <Label text="Date:" />
+                        <Label fx:id="detailDateLabel" text="-" />
+                     </VBox>
+
+                     <VBox spacing="5">
+                        <Label text="Location:" />
+                        <Label fx:id="detailLocationLabel" text="-" />
+                     </VBox>
+
+                     <VBox spacing="5">
+                        <Label text="Status:" />
+                        <Label fx:id="detailStatusLabel" text="-" />
+                     </VBox>
+
+                     <VBox spacing="5">
+                        <Label text="Description:" />
+                        <TextArea fx:id="detailDescriptionArea" editable="false" wrapText="true" prefRowCount="4" />
+                     </VBox>
+                  </VBox>
+               </ScrollPane>
+            </VBox>
+         </items>
+      </SplitPane>
+
+      <!-- Status Bar -->
+      <HBox spacing="10" alignment="CENTER_LEFT">
+         <Label fx:id="statusLabel" text="Ready" />
+         <Separator orientation="VERTICAL" />
+         <Label text="Database: SQLite" />
+         <Region HBox.hgrow="ALWAYS" />
+         <Label text="Personal Expense Tracker v1.0" />
+      </HBox>
+   </children>
+</VBox>

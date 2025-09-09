@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<DialogPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.expensetracker.view.BudgetDialogController">
+    <headerText>Budget Management</headerText>
+
+    <content>
+        <VBox spacing="15">
+            <padding>
+                <Insets bottom="20" left="20" right="20" top="20" />
+            </padding>
+
+            <!-- Budget Name Field -->
+            <VBox spacing="5">
+                <Label text="Budget Name *" styleClass="required-field" />
+                <TextField fx:id="nameField" promptText="Enter budget name" prefWidth="300" />
+                <Label fx:id="nameErrorLabel" text="" styleClass="error-label" />
+            </VBox>
+
+            <!-- Category Selection -->
+            <VBox spacing="5">
+                <Label text="Category *" styleClass="required-field" />
+                <ComboBox fx:id="categoryComboBox" prefWidth="300" promptText="Select category" />
+                <Label fx:id="categoryErrorLabel" text="" styleClass="error-label" />
+            </VBox>
+
+            <!-- Amount Field -->
+            <VBox spacing="5">
+                <Label text="Budget Amount *" styleClass="required-field" />
+                <TextField fx:id="amountField" promptText="0.00" prefWidth="300" />
+                <Label fx:id="amountErrorLabel" text="" styleClass="error-label" />
+            </VBox>
+
+            <!-- Period Selection -->
+            <VBox spacing="5">
+                <Label text="Budget Period" />
+                <ComboBox fx:id="periodComboBox" prefWidth="300">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="monthly" />
+                            <String fx:value="yearly" />
+                            <String fx:value="custom" />
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+            </VBox>
+
+            <!-- Date Range (for custom period) -->
+            <VBox spacing="5" fx:id="dateRangeBox">
+                <Label text="Date Range" />
+                <HBox spacing="10">
+                    <VBox spacing="5">
+                        <Label text="Start Date" />
+                        <DatePicker fx:id="startDatePicker" prefWidth="140" />
+                    </VBox>
+                    <VBox spacing="5">
+                        <Label text="End Date" />
+                        <DatePicker fx:id="endDatePicker" prefWidth="140" />
+                    </VBox>
+                </HBox>
+                <Label fx:id="dateErrorLabel" text="" styleClass="error-label" />
+            </VBox>
+
+            <!-- Active Status -->
+            <VBox spacing="5">
+                <CheckBox fx:id="activeCheckBox" text="Active Budget" selected="true" />
+            </VBox>
+        </VBox>
+    </content>
+</DialogPane>
